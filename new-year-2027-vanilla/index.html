@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 ♡</title>
+
+  <!-- Open Graph / Link Preview (WhatsApp, Telegram, dll.) -->
+  <meta name="description" content="Ada surat &amp; kejutan Tahun Baru buat kamu. Klik untuk buka amplopnya ♡" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://happy-new-years-jiaa-git-main-raditiyas-projects.vercel.app/" />
+  <meta property="og:title" content="✉️ Happy New Year 2027, Athifa Najiha!" />
+  <meta property="og:description" content="Ada surat &amp; kejutan Tahun Baru buat kamu. Klik untuk buka amplopnya ♡" />
+  <meta property="og:image" content="https://happy-new-years-jiaa-git-main-raditiyas-projects.vercel.app/assets/og-envelope.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="✉️ Happy New Year 2027, Athifa Najiha!" />
+  <meta name="twitter:description" content="Ada surat &amp; kejutan Tahun Baru buat kamu. Klik untuk buka amplopnya ♡" />
+  <meta name="twitter:image" content="https://happy-new-years-jiaa-git-main-raditiyas-projects.vercel.app/assets/og-envelope.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Persistent Background Decorations (pointer-events: none) -->
+  <div id="bg-layer" aria-hidden="true">
+    <div id="dotted-guides"></div>
+    <canvas id="fireworks-canvas"></canvas>
+    <div id="balloons-layer"></div>
+    <div id="confetti-layer"></div>
+    <div id="fairy-lights"></div>
+  </div>
+
+  <!-- Single-Page Crossfade Screens -->
+  <main id="app">
+    <!-- LAYAR 1: PEMBUKA -->
+    <section id="screen-opening" class="screen active" aria-label="Opening Envelope">
+      <div class="emoji-marquee" id="opening-emojis"></div>
+      <h1 class="opening-title" id="opening-title"></h1>
+
+      <button id="intro-envelope-btn" class="envelope-btn" type="button" aria-label="Tap to open!">
+        <div class="env-wrapper" id="intro-env">
+          <div class="env-back"></div>
+          <div class="env-flap"></div>
+          <div class="env-pocket"></div>
+          <div class="env-seal">♡</div>
+        </div>
+      </button>
+
+      <p class="tap-hint" id="opening-hint"></p>
+    </section>
+
+    <!-- LAYAR 2: HOME -->
+    <section id="screen-home" class="screen" aria-label="Home">
+      <span class="corner-ornament top-left" aria-hidden="true">✿</span>
+      <span class="corner-ornament bottom-left" aria-hidden="true">♡</span>
+
+      <div class="home-content">
+        <p class="home-eyebrow" id="home-eyebrow"></p>
+        <h1 class="home-title" id="home-title"></h1>
+
+        <div class="year-row">
+          <span class="toast-emoji" aria-hidden="true">🥂</span>
+          <span class="home-year" id="home-year"></span>
+          <span class="toast-emoji" aria-hidden="true">🥂</span>
+        </div>
+
+        <nav class="menu-grid" aria-label="Gift Sections">
+          <button class="menu-item" data-target="letter" type="button">
+            <span class="menu-icon" aria-hidden="true">
+              <!-- Red Envelope SVG -->
+              <svg viewBox="0 0 80 64" class="icon-svg">
+                <rect x="6" y="10" width="68" height="44" rx="6" fill="#c81e1e" stroke="#f5d77a" stroke-width="2" />
+                <path d="M6,12 L40,36 L74,12" fill="none" stroke="#f5d77a" stroke-width="1.8" />
+                <circle cx="40" cy="35" r="6" fill="#f5d77a" />
+              </svg>
+            </span>
+            <span class="menu-label">My Letter</span>
+          </button>
+
+          <button class="menu-item" data-target="memories" type="button">
+            <span class="menu-icon" aria-hidden="true">
+              <!-- B&W Photo Collage SVG -->
+              <svg viewBox="0 0 80 64" class="icon-svg">
+                <g transform="translate(32 32) rotate(-10)">
+                  <rect x="-18" y="-22" width="36" height="44" rx="2" fill="#f3e6c8" stroke="#c8c8c8" stroke-width="1" />
+                  <rect x="-14" y="-18" width="28" height="27" fill="#2b2b2b" />
+                  <circle cx="-4" cy="-8" r="4" fill="#d8d8d8" />
+                  <path d="M-14,9 L-3,-2 L5,5 L14,-3 L14,9 Z" fill="#6b6b6b" />
+                </g>
+                <g transform="translate(48 34) rotate(8)">
+                  <rect x="-18" y="-22" width="36" height="44" rx="2" fill="#ffffff" stroke="#d8d8d8" stroke-width="1" />
+                  <rect x="-14" y="-18" width="28" height="27" fill="#1e1e1e" />
+                  <circle cx="5" cy="-9" r="3.5" fill="#efefef" />
+                  <path d="M-14,9 L-2,-3 L6,4 L14,-2 L14,9 Z" fill="#888888" />
+                </g>
+              </svg>
+            </span>
+            <span class="menu-label">Memories</span>
+          </button>
+
+          <button class="menu-item" data-target="flower" type="button">
+            <span class="menu-icon" aria-hidden="true">
+              <!-- Bouquet SVG -->
+              <svg viewBox="0 0 80 64" class="icon-svg">
+                <path d="M22,28 L40,58 L58,28 Z" fill="#d2ab7e" stroke="#f5d77a" stroke-width="1.2" />
+                <circle cx="31" cy="22" r="7" fill="#e2647c" />
+                <circle cx="40" cy="17" r="8" fill="#c63d5a" />
+                <circle cx="49" cy="22" r="7" fill="#f2b6bd" />
+                <circle cx="36" cy="26" r="6" fill="#e2647c" />
+                <circle cx="45" cy="26" r="6" fill="#c63d5a" />
+                <path d="M33,43 Q40,47 47,43" fill="none" stroke="#f49fb2" stroke-width="3" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="menu-label">Flower</span>
+          </button>
+
+          <button class="menu-item" data-target="song" type="button">
+            <span class="menu-icon" aria-hidden="true">
+              <!-- Rose + Vinyl SVG -->
+              <svg viewBox="0 0 80 64" class="icon-svg">
+                <circle cx="38" cy="32" r="22" fill="#14141e" stroke="#f5d77a" stroke-width="1.6" />
+                <circle cx="38" cy="32" r="15" fill="none" stroke="rgba(245,215,122,0.28)" stroke-width="1" />
+                <circle cx="38" cy="32" r="7" fill="#c81e1e" stroke="#f5d77a" stroke-width="1" />
+                <circle cx="56" cy="40" r="8" fill="#c81e1e" />
+                <circle cx="56" cy="40" r="4" fill="#f28c98" />
+              </svg>
+            </span>
+            <span class="menu-label">Our Song</span>
+          </button>
+        </nav>
+
+        <p class="home-hint" id="home-hint"></p>
+      </div>
+    </section>
+
+    <!-- LAYAR 3: MY LETTER -->
+    <section id="screen-letter" class="screen" aria-label="My Letter">
+      <div class="screen-inner">
+        <h2 class="section-title" id="letter-title"></h2>
+
+        <div id="letter-stage" class="letter-stage">
+          <button id="letter-envelope-btn" class="envelope-btn" type="button" aria-label="Tap the envelope to open it">
+            <div class="env-wrapper" id="letter-env">
+              <div class="env-back"></div>
+              <div class="env-paper-peek"></div>
+              <div class="env-flap"></div>
+              <div class="env-pocket"></div>
+              <div class="env-seal">♡</div>
+            </div>
+          </button>
+
+          <p class="letter-subhint" id="letter-subhint"></p>
+
+          <article id="parchment-scroll" class="parchment-card hidden" aria-live="polite">
+            <div id="parchment-body" class="parchment-body"></div>
+            <p id="parchment-closing" class="parchment-closing"></p>
+          </article>
+        </div>
+
+        <button class="back-btn" data-back type="button">← Back</button>
+      </div>
+    </section>
+
+    <!-- LAYAR 4: MEMORIES -->
+    <section id="screen-memories" class="screen" aria-label="Memories">
+      <!-- A. Slideshow -->
+      <div id="memories-slideshow" class="slideshow-view">
+        <div class="slideshow-stage">
+          <div class="polaroid-large" id="slideshow-polaroid">
+            <div class="pink-tape"></div>
+            <div class="polaroid-frame" id="slideshow-frame"></div>
+            <p class="polaroid-caption" id="slideshow-caption"></p>
+          </div>
+        </div>
+        <button id="skip-slideshow-btn" class="skip-btn" type="button">Skip</button>
+      </div>
+
+      <!-- B. 5x2 Gallery -->
+      <div id="memories-gallery" class="gallery-view hidden">
+        <h2 class="section-title" id="memories-title"></h2>
+        <p class="section-subtitle" id="memories-subtitle"></p>
+
+        <div id="polaroid-grid" class="polaroid-grid"></div>
+
+        <button class="back-btn" data-back type="button">← Back</button>
+        <footer class="section-footer" id="memories-footer"></footer>
+      </div>
+    </section>
+
+    <!-- LAYAR 5: FLOWER -->
+    <section id="screen-flower" class="screen" aria-label="New Year Flowers">
+      <div class="flower-screen-inner">
+        <h2 class="section-title" id="flower-title"></h2>
+
+        <div class="flower-layout">
+          <div id="flower-notes-left" class="flower-notes-col"></div>
+
+          <div class="flower-canvas-wrap">
+            <canvas id="flower-canvas"></canvas>
+          </div>
+
+          <div id="flower-notes-right" class="flower-notes-col"></div>
+        </div>
+
+        <button class="back-btn" data-back type="button">← Back</button>
+      </div>
+    </section>
+
+    <!-- LAYAR 6: OUR SONG -->
+    <section id="screen-song" class="screen scrollable-screen" aria-label="Our Song">
+      <div class="screen-inner">
+        <h2 class="section-title" id="song-title"></h2>
+
+        <div class="song-card">
+          <div class="album-box" id="album-cover-box">
+            <span class="album-placeholder">♫ Album cover</span>
+          </div>
+
+          <button id="watch-mv-btn" class="watch-mv-btn" type="button" aria-label="Watch MV">
+            <span class="play-triangle">▶</span>
+          </button>
+          <span class="watch-mv-label">Watch MV</span>
+
+          <h3 class="song-name" id="song-name"></h3>
+          <p class="song-badge" id="song-badge"></p>
+
+          <div class="video-frame" id="video-frame">
+            <video id="song-video" controls playsinline></video>
+            <div id="video-placeholder" class="video-placeholder">
+              <span>Video MV placeholder — set <code>videoSrc</code> in <code>config.js</code></span>
+            </div>
+          </div>
+
+          <p class="song-caption" id="song-caption"></p>
+        </div>
+
+        <button class="back-btn" data-back type="button">← Back</button>
+        <footer class="section-footer" id="song-footer"></footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="flower.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
